@@ -8,9 +8,12 @@ interface Props {
 }
 
 const BTN =
-  'min-h-11 min-w-11 px-3 text-sm rounded border font-medium transition-colors border-gray-300 text-gray-700 bg-white hover:bg-gray-50 active:bg-gray-100 disabled:opacity-40'
-// 16px font avoids iOS Safari zooming in when a select is focused
-const SELECT = 'min-h-11 px-2 text-base rounded border border-gray-300 bg-white text-gray-700'
+  'h-11 min-w-11 inline-flex items-center justify-center px-3 text-lg leading-none rounded border font-medium transition-colors border-gray-300 text-gray-700 bg-white hover:bg-gray-50 active:bg-gray-100 disabled:opacity-40'
+// Native selects ignore min-height on iOS Safari, so every control gets the same fixed h-11 and the
+// select drops its native look (appearance-none) for a custom chevron (.select-chevron in index.css).
+// 16px font (text-base) avoids iOS Safari zooming in when a select is focused.
+const SELECT =
+  'select-chevron h-11 appearance-none pl-3 pr-9 text-base leading-none rounded border border-gray-300 bg-white text-gray-700'
 
 export function Toolbar({ month, year, onChange, onToday }: Props) {
   const go = (delta: number) => {

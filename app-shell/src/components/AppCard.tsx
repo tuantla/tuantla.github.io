@@ -67,3 +67,13 @@ export const CalendarIcon = () => (
     <path d="M14.5 13.2a3 3 0 1 0 1.8 4.6 3.6 3.6 0 0 1-1.8-4.6z" />
   </Svg>
 )
+
+/** Dots and dashes: Morse code */
+export const MorseIcon = () => (
+  <Svg>
+    <circle cx="5" cy="8" r="1.6" fill="currentColor" stroke="none" />
+    <path d="M10 8h9" />
+    <path d="M5 16h9" />
+    <circle cx="19" cy="16" r="1.6" fill="currentColor" stroke="none" />
+  </Svg>
+)
