@@ -1,5 +1,6 @@
-// International Morse code, written with "." (dot) and "_" (dash).
+// International Morse code, written with "#" (dot) and "*" (dash).
 // Letters are separated by a space, words by " / ".
+// The table below uses "." and "_" internally; they are swapped to "#" and "*" at the edges.
 const TABLE: Record<string, string> = {
   A: '._', B: '_...', C: '_._.', D: '_..', E: '.', F: '.._.', G: '__.', H: '....', I: '..', J: '.___',
   K: '_._', L: '._..', M: '__', N: '_.', O: '___', P: '.__.', Q: '__._', R: '._.', S: '...', T: '_',
@@ -23,9 +24,12 @@ function normalize(text: string): string {
     .toUpperCase()
 }
 
+const toSymbols = (m: string) => m.replace(/\./g, '#').replace(/_/g, '*')
+const fromSymbols = (m: string) => m.replace(/#/g, '.').replace(/\*/g, '_')
+
 /** Characters without a Morse code are skipped */
 export function toMorse(text: string): string {
-  return normalize(text)
+  const morse = normalize(text)
     .split(/\s+/)
     .map(word =>
       [...word]
@@ -35,13 +39,12 @@ export function toMorse(text: string): string {
     )
     .filter(Boolean)
     .join(' / ')
+  return toSymbols(morse)
 }
 
-/** Accepts "." / "_" (also "-"), letters separated by spaces, words by "/" */
+/** Accepts "#" (dot) / "*" (dash), letters separated by spaces, words by "/" */
 export function fromMorse(morse: string): string {
-  return morse
-    .trim()
-    .replace(/[-–—]/g, '_')
+  return fromSymbols(morse.trim())
     .split(/\s*\/\s*|\s{3,}/)
     .map(word =>
       word

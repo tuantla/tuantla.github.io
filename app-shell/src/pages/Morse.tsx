@@ -5,7 +5,6 @@ export function Morse() {
   return (
     <Converter
       title="Morse"
-      placeholder='Text, or Morse using "." and "_" (letters separated by a space, words by "/")'
       encode={toMorse}
       decode={fromMorse}
     />
