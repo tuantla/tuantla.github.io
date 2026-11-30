@@ -1,20 +1,11 @@
-import { NavLink } from 'react-router-dom'
-
-const CARD =
-  'flex flex-col items-center gap-2 p-4 bg-white border border-gray-300 rounded hover:border-blue-400 text-sm font-semibold'
+import { AppCard, Base64Icon, CalendarIcon, JsonIcon } from '../components/AppCard'
 
 export function Apps() {
   return (
     <div className="p-4 grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-3">
-      <NavLink to="/apps/base64" className={CARD}>
-        Base64
-      </NavLink>
-      <a href={`${import.meta.env.VITE_JSONVIEWER_URL}/`} className={CARD}>
-        JsonViewer
-      </a>
-      <a href={`${import.meta.env.VITE_LUNAR_CALENDAR_URL}/`} className={CARD}>
-        Lunar Calendar
-      </a>
+      <AppCard title="Base64" to="/apps/base64" icon={<Base64Icon />} />
+      <AppCard title="JsonViewer" href={`${import.meta.env.VITE_JSONVIEWER_URL}/`} icon={<JsonIcon />} />
+      <AppCard title="Lunar Calendar" href={`${import.meta.env.VITE_LUNAR_CALENDAR_URL}/`} icon={<CalendarIcon />} />
     </div>
   )
 }
